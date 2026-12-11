@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multilingual CV Builder – Preview</title>
+<meta name="claude:search" content="A free preview of a multilingual CV builder in English, Bengali, Hindi, Chinese and Malay. Fill in the form and see a two-page, two-column A4 CV with a photo in the header. Every page carries a PREVIEW watermark; the clean version is sold separately.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f1ec;--panel:#fff;--ink:#1d2a2f;--mute:#5d6b70;--line:#d9d5cc;--accent:#1f5f6b;--accent-ink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15191b;--panel:#1f2528;--ink:#e8eceb;--mute:#9aa8ab;--line:#33403f;--accent:#5fb4c2;--accent-ink:#0d1a1d}}
+:root[data-theme="dark"]{--bg:#15191b;--panel:#1f2528;--ink:#e8eceb;--mute:#9aa8ab;--line:#33403f;--accent:#5fb4c2;--accent-ink:#0d1a1d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3","Noto Sans Bengali","Noto Sans Devanagari","Noto Sans SC",system-ui,sans-serif;line-height:1.5}
+.app{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;padding:16px;max-width:1300px;margin:0 auto}
+.editor{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;align-self:start}
+.editor h1{font-size:1.15rem;margin:0 0 12px}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 3px;color:var(--mute)}
+input[type=text],textarea,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hint{font-size:.78rem;color:var(--mute);margin-top:2px}
+.preview{overflow-x:auto;padding-bottom:12px}
+.paper{position:relative;width:210mm;min-height:297mm;margin:0 auto 18px;background:#fff;color:#1d2a2f;box-shadow:0 2px 14px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.hd{direction:ltr;display:flex;justify-content:space-between;align-items:center;gap:20px;background:#3e8c9a;color:#fff;padding:9mm 10mm}
+.hd .t{flex:1;min-width:0}
+.hd h2{margin:0;font-size:28pt;line-height:1.1}
+.hd p{margin:6px 0 0;font-size:13pt;opacity:.9}
+.ph{width:34mm;height:42mm;border-radius:4px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.6);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:9pt;text-align:center;padding:4px}
+.bd{flex:1;display:grid;grid-template-columns:32% 68%;background:linear-gradient(to right,#e8eff0 32%,#fff 32%)}
+[dir=rtl] .bd{background:linear-gradient(to left,#e8eff0 32%,#fff 32%)}
+.bd>div{padding:8mm 8mm;font-size:10.5pt}
+.paper h3{font-size:12pt;margin:0 0 6px;padding-bottom:3px;border-bottom:2px solid #3e8c9a;color:#2f7886}
+.paper section{margin-bottom:14px;break-inside:avoid}
+.paper ul{margin:4px 0;padding-inline-start:18px}
+.paper .it{margin-bottom:9px}
+.paper .it b{display:block}
+.paper small{color:#5d6b70;display:block}
+.paper .row{overflow-wrap:anywhere;margin-bottom:3px}
+.hd.sm{padding:5mm 10mm}.hd.sm h2{font-size:18pt}.hd.sm p{font-size:10pt;margin-top:2px}.pn{position:absolute;bottom:5mm;inset-inline-end:10mm;font-size:8.5pt;color:#5d6b70}.sw{margin-bottom:7px}.sw i{display:block;height:5px;background:#c9d6d8;border-radius:3px;margin-top:3px}.sw u{display:block;height:100%;background:#3e8c9a;border-radius:3px}
+.mc{display:flex;flex-direction:column}.mc>div:first-child{flex:1}.sg{display:flex;gap:10mm;margin-top:14mm}.sg>div{flex:1}.sb{height:16mm;border-bottom:1px solid #1d2a2f;display:flex;align-items:flex-end;padding-bottom:2px}.sb img{max-height:15mm;max-width:100%}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='200'><text x='20' y='120' transform='rotate(-30 130 100)' font-family='sans-serif' font-size='34' font-weight='700' fill='rgba(0,0,0,0.13)'>PREVIEW</text></svg>")}
+.paper{overflow:hidden}
+.note{background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:8px 10px;font-size:.82rem;color:var(--mute);margin-bottom:10px}
+#pdfbtn,#lic_b{width:100%;margin-top:10px;padding:10px;border:0;border-radius:6px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;cursor:pointer}#lic_e,#lic_k{margin-top:6px}
+@media (max-width:860px){.app{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff;height:auto}.editor{display:none}.app{display:block;padding:0;margin:0;max-width:none}.preview{overflow:visible;padding:0}.paper{box-shadow:none;margin:0;min-height:0;height:296mm;overflow:hidden;break-after:page;page-break-after:always}.paper:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="editor">
+<h1 id="ttl">CV Builder – Preview</h1><div class="note">Preview version: every page carries a PREVIEW watermark, including the exported PDF. Contact the seller to get the clean, watermark-free CV.</div>
+<label for="lang" id="l_lang">Language</label>
+<select id="lang"></select>
+<label for="photo" id="l_photo">Add photo</label>
+<input type="file" id="photo" accept="image/*">
+<label for="name" id="l_name"></label><input type="text" id="name" value="Rahim Ahmed">
+<label for="job" id="l_job"></label><input type="text" id="job" value="Operations Manager">
+<label for="email" id="l_email"></label><input type="text" id="email" value="rahim@example.com">
+<label for="phone" id="l_phone"></label><div style="display:flex;gap:6px"><select id="cc" style="width:42%" aria-label="Country code"><option value="+880">BD +880</option><option value="+91">IN +91</option><option value="+86">CN +86</option><option value="+60">MY +60</option><option value="+65">SG +65</option><option value="+44">UK +44</option><option value="+1">US/CA +1</option><option value="+61">AU +61</option><option value="+971">UAE +971</option><option value="+966">SA +966</option><option value="+92">PK +92</option><option value="+94">LK +94</option><option value="+977">NP +977</option><option value="+81">JP +81</option><option value="+49">DE +49</option></select><input type="text" id="phone" value="1700 000000"></div>
+<label for="a_house" id="l_addr"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input type="text" id="a_house" value="12/B"><input type="text" id="a_street" value="Dhanmondi Road 5"><input type="text" id="a_city" value="Dhaka"><input type="text" id="a_prov" value="Dhaka Division"><input type="text" id="a_post" value="1205"><input type="text" id="a_country" value="Bangladesh"></div>
+<label for="dob" id="l_dob"></label><input type="text" id="dob" value="15 March 1990">
+<label for="nid" id="l_nid"></label><input type="text" id="nid" value="1234 5678 9012">
+<label for="sum" id="l_sum"></label><textarea id="sum">Results-driven operations manager with 8 years of experience in logistics, warehouse management and team leadership. Skilled at cutting costs, building reliable processes and developing teams. Looking for a senior operations role in a growing company.</textarea><div class="hint" id="hs"></div>
+<label for="skills" id="l_skills"></label><textarea id="skills">Project management
+Budgeting and forecasting
+Team leadership
+Process improvement
+Vendor negotiation
+Problem solving</textarea><div class="hint" id="h1"></div>
+<label for="soft" id="l_soft"></label><textarea id="soft">Microsoft Excel | 90
+SAP | 75
+Power BI | 70
+Google Workspace | 85</textarea><div class="hint" id="hsw"></div>
+<label for="langs" id="l_langs"></label><textarea id="langs">Bengali – native
+English – fluent</textarea>
+<label for="edu" id="l_edu"></label><textarea id="edu">MBA in Operations Management | University of Dhaka | 2013 – 2015
+BBA in Management | BRAC University | 2009 – 2012</textarea><div class="hint" id="h2"></div>
+<label for="exp" id="l_exp"></label><textarea id="exp" style="min-height:130px">Operations Manager | ABC Logistics, Dhaka | 2019 – Now
+Led a team of 25 people across warehouse and delivery
+Cut delivery costs by 12% through better route planning
+Introduced weekly performance reports for senior management
+Trained 10 new supervisors
+
+Supervisor | XYZ Trading, Dhaka | 2015 – 2019
+Managed daily warehouse operations and stock counts
+Reduced order delays by 20%
+Worked with 15 suppliers on pricing and delivery times
+
+Trainee Engineer | PQR Engineering, Chattogram | 2012 – 2015
+Assisted senior engineers with equipment maintenance schedules
+Prepared daily production and downtime reports
+Completed a 6-month rotation across three plant departments</textarea><div class="hint" id="h3"></div>
+<label for="addx" id="l_addx"></label><textarea id="addx" style="min-height:100px">Logistics Volunteer | Red Crescent Society | 2014 – 2015
+Coordinated relief supply distribution for 500 families
+Managed a team of 12 volunteers
+
+Intern | Dhaka Freight Ltd | 2011
+Tracked shipments and prepared weekly customer reports</textarea><div class="hint" id="hax"></div>
+<label for="proj" id="l_proj"></label><textarea id="proj" style="min-height:100px">Warehouse Digitization | 2022
+Moved stock tracking from paper to a shared system
+Reduced picking errors by 30%
+Trained 40 staff on the new process
+
+Delivery Route Planning | 2020
+Mapped 120 delivery points into 8 routes
+Saved about 12% on fuel each month</textarea><div class="hint" id="hp"></div>
+<label for="certs" id="l_certs"></label><textarea id="certs">PMP | PMI | 2020
+Six Sigma Green Belt | ASQ | 2017
+IELTS 7.5 | British Council | 2018</textarea><div class="hint" id="hc"></div>
+<label for="links" id="l_links"></label><textarea id="links">linkedin.com/in/rahim-ahmed</textarea><div class="hint" id="hl"></div>
+<label for="dp" id="l_dp"></label><input type="text" id="dp" value="Dhaka, 11 December 2026">
+<label for="sigimg" id="l_sigimg"></label><input type="file" id="sigimg" accept="image/*">
+<div class="hint" style="margin-top:12px" id="h4"></div>
+<button type="button" id="pdfbtn" style="display:none">PDF</button><div class="hint" id="pdfh" style="display:none"></div>
+</div>
+<div class="preview" id="paper"></div>
+</div>
+<script>
+var T={
+hi:{n:"हिन्दी",rtl:0,dob:"जन्म तिथि",nid:"एनआईडी / पासपोर्ट नं.",pdf:"PDF के रूप में सहेजें",pdfh:"प्रिंट विंडो में Save as PDF चुनें, पेपर A4, मार्जिन None रखें और Background graphics चालू करें।",eg:"उदाहरण:",house:"मकान नं.",street:"सड़क",city:"शहर",prov:"प्रांत / राज्य",post:"पिन कोड",country:"देश",sig:"हस्ताक्षर",dp:"स्थान और तारीख",sigimg:"हस्ताक्षर की छवि (वैकल्पिक)",soft:"सॉफ़्टवेयर कौशल",addx:"अतिरिक्त अनुभव",hsw:"प्रति पंक्ति एक: सॉफ़्टवेयर | 0 से 100 स्तर (बार दिखेगा), या Advanced जैसा शब्द",hax:"इंटर्नशिप, स्वयंसेवा या पार्ट-टाइम काम। अनुभव जैसा ही प्रारूप।",name:"पूरा नाम",job:"पद",email:"ईमेल",phone:"फ़ोन",addr:"पता",sum:"प्रोफ़ाइल",skills:"कौशल",langs:"भाषाएँ",edu:"शिक्षा",exp:"अनुभव",contact:"संपर्क",photo:"फ़ोटो जोड़ें",ui:"भाषा",nophoto:"फ़ोटो",h1:"प्रति पंक्ति एक कौशल",h2:"प्रति पंक्ति एक: डिग्री | संस्थान | वर्ष",h3:"पहली पंक्ति: पद | कंपनी | अवधि। अगली पंक्तियाँ बुलेट बनेंगी। दो नौकरियों के बीच खाली पंक्ति छोड़ें।",h4:"PDF में सहेजने के लिए इस पेज पर Export → PDF का उपयोग करें।",links:"लिंक",certs:"प्रशिक्षण / प्रमाणपत्र",proj:"प्रोजेक्ट",hs:"2–3 वाक्य: आप कौन हैं, कितने वर्ष का अनुभव है और आपकी सबसे बड़ी उपलब्धि।",hl:"प्रति पंक्ति एक, जैसे linkedin.com/in/yourname",hc:"प्रति पंक्ति एक: प्रमाणपत्र या प्रशिक्षण | जारीकर्ता | वर्ष",hp:"प्रोजेक्ट का नाम | वर्ष, फिर आपने क्या किया और परिणाम। दो प्रोजेक्ट के बीच खाली पंक्ति।"},
+zh:{n:"中文",rtl:0,dob:"出生日期",nid:"身份证 / 护照号码",pdf:"保存为 PDF",pdfh:"在打印窗口中选择“另存为 PDF”，纸张 A4，边距“无”，并开启“背景图形”。",eg:"例如：",house:"门牌号",street:"街道",city:"城市",prov:"省 / 州",post:"邮政编码",country:"国家",sig:"签名",dp:"地点和日期",sigimg:"签名图片（可选）",soft:"软件技能",addx:"其他经历",hsw:"每行一条：软件 | 0 到 100 的熟练度（显示进度条），或写 Advanced 等文字",hax:"实习、志愿者或兼职经历，格式与工作经历相同。",name:"姓名",job:"职位",email:"电子邮箱",phone:"电话",addr:"地址",sum:"个人简介",skills:"技能",langs:"语言",edu:"教育背景",exp:"工作经历",contact:"联系方式",photo:"添加照片",ui:"语言",nophoto:"照片",h1:"每行一项技能",h2:"每行一条：学位 | 学校 | 年份",h3:"第一行：职位 | 公司 | 时间。其余各行为要点。不同工作之间空一行。",h4:"如需保存为 PDF，请使用本页的 Export → PDF。",links:"链接",certs:"培训 / 证书",proj:"项目经历",hs:"2–3 句话：你是谁、工作年限以及最突出的成果。",hl:"每行一个，例如 linkedin.com/in/yourname",hc:"每行一条：证书或培训 | 颁发机构 | 年份",hp:"项目名称 | 年份，随后写你做了什么及成果。项目之间空一行。"},
+ms:{n:"Bahasa Melayu",rtl:0,dob:"Tarikh lahir",nid:"No. NID / Pasport",pdf:"Simpan sebagai PDF",pdfh:"Dalam tetingkap cetak, pilih Save as PDF, saiz kertas A4, margin None dan hidupkan Background graphics.",eg:"Contoh:",house:"No. rumah",street:"Jalan",city:"Bandar",prov:"Negeri / Wilayah",post:"Poskod",country:"Negara",sig:"Tandatangan",dp:"Tempat dan tarikh",sigimg:"Imej tandatangan (pilihan)",soft:"Kemahiran perisian",addx:"Pengalaman tambahan",hsw:"Satu setiap baris: Perisian | tahap 0 hingga 100 (paparkan bar), atau perkataan seperti Advanced",hax:"Latihan industri, kerja sukarela atau sambilan. Format sama seperti Pengalaman.",name:"Nama penuh",job:"Jawatan",email:"E-mel",phone:"Telefon",addr:"Alamat",sum:"Profil",skills:"Kemahiran",langs:"Bahasa",edu:"Pendidikan",exp:"Pengalaman",contact:"Hubungi",photo:"Tambah foto",ui:"Bahasa",nophoto:"Foto",h1:"Satu kemahiran setiap baris",h2:"Satu setiap baris: Ijazah | Institusi | Tahun",h3:"Baris pertama: Jawatan | Syarikat | Tempoh. Baris seterusnya ialah butiran. Tinggalkan baris kosong antara pekerjaan.",h4:"Untuk simpan sebagai PDF, gunakan Export → PDF pada halaman ini.",links:"Pautan",certs:"Latihan / Sijil",proj:"Projek",hs:"2–3 ayat: siapa anda, tahun pengalaman dan pencapaian terbaik anda.",hl:"Satu setiap baris, cth. linkedin.com/in/namaanda",hc:"Satu setiap baris: Sijil atau latihan | Pengeluar | Tahun",hp:"Nama projek | Tahun, kemudian baris tentang apa yang anda lakukan dan hasilnya. Baris kosong antara projek."},
+en:{n:"English",rtl:0,dob:"Date of birth",nid:"NID / Passport no.",pdf:"Save as PDF",pdfh:"In the print window choose Save as PDF, paper size A4, margins None, and turn on Background graphics.",eg:"Example:",house:"House no.",street:"Street",city:"City",prov:"Province / State",post:"Postal code",country:"Country",sig:"Signature",dp:"Place and date",sigimg:"Signature image (optional)",soft:"Software skills",addx:"Additional experience",hsw:"One per line: Software | level from 0 to 100 (shows a bar), or a word such as Advanced",hax:"Internships, volunteering or part-time work. Same format as Experience.",name:"Full name",job:"Job title",email:"Email",phone:"Phone",addr:"Address",sum:"Profile",skills:"Skills",langs:"Languages",edu:"Education",exp:"Experience",contact:"Contact",photo:"Add photo",ui:"Language",nophoto:"Photo",h1:"One skill per line",h2:"One per line: Degree | School | Year",h3:"First line: Role | Company | Period. Next lines are bullets. Blank line between jobs.",h4:"To save as PDF, use Export → PDF on this page.",links:"Links",certs:"Training / Certifications",proj:"Projects",hs:"2–3 sentences: who you are, years of experience, and your strongest result.",hl:"One per line, e.g. linkedin.com/in/yourname",hc:"One per line: Certificate or training | Issuer | Year",hp:"Project name | Year, then lines for what you did and the result. Blank line between projects."},
+bn:{n:"বাংলা",rtl:0,dob:"জন্ম তারিখ",nid:"এনআইডি / পাসপোর্ট নং",pdf:"PDF হিসেবে সংরক্ষণ",pdfh:"প্রিন্ট উইন্ডোতে Save as PDF বেছে নিন, কাগজ A4, মার্জিন None, এবং Background graphics চালু করুন।",eg:"উদাহরণ:",house:"বাড়ি নং",street:"রাস্তা",city:"শহর",prov:"বিভাগ / প্রদেশ",post:"পোস্টাল কোড",country:"দেশ",sig:"স্বাক্ষর",dp:"স্থান ও তারিখ",sigimg:"স্বাক্ষরের ছবি (ঐচ্ছিক)",soft:"সফটওয়্যার দক্ষতা",addx:"অতিরিক্ত অভিজ্ঞতা",hsw:"প্রতি লাইনে একটি: সফটওয়্যার | 0 থেকে 100 স্তর (বার দেখাবে), অথবা Advanced-এর মতো শব্দ",hax:"ইন্টার্নশিপ, স্বেচ্ছাসেবা বা খণ্ডকালীন কাজ। অভিজ্ঞতার মতো একই ফরম্যাট।",name:"পূর্ণ নাম",job:"পদবি",email:"ইমেইল",phone:"ফোন",addr:"ঠিকানা",sum:"প্রোফাইল",skills:"দক্ষতা",langs:"ভাষা",edu:"শিক্ষা",exp:"অভিজ্ঞতা",contact:"যোগাযোগ",photo:"ছবি যোগ করুন",ui:"ভাষা",nophoto:"ছবি",h1:"প্রতি লাইনে একটি দক্ষতা",h2:"প্রতি লাইনে একটি: ডিগ্রি | প্রতিষ্ঠান | সাল",h3:"প্রথম লাইন: পদ | কোম্পানি | সময়। পরের লাইনগুলো বুলেট। দুই চাকরির মাঝে ফাঁকা লাইন।",h4:"পিডিএফ করতে এই পেজের Export → PDF ব্যবহার করুন।",links:"লিংক",certs:"প্রশিক্ষণ / সনদ",proj:"প্রকল্প",hs:"২–৩ বাক্যে: আপনি কে, কত বছরের অভিজ্ঞতা, এবং সবচেয়ে বড় সাফল্য।",hl:"প্রতি লাইনে একটি, যেমন linkedin.com/in/yourname",hc:"প্রতি লাইনে একটি: সনদ বা প্রশিক্ষণ | প্রদানকারী | সাল",hp:"প্রকল্পের নাম | সাল, তারপর আপনি কী করেছেন ও ফলাফল। দুই প্রকল্পের মাঝে ফাঁকা লাইন।"},
+es:{n:"Español",rtl:0,name:"Nombre completo",job:"Puesto",email:"Correo",phone:"Teléfono",addr:"Dirección",sum:"Perfil",skills:"Habilidades",langs:"Idiomas",edu:"Educación",exp:"Experiencia",contact:"Contacto",photo:"Añadir foto",ui:"Idioma",nophoto:"Foto",h1:"Una habilidad por línea",h2:"Una por línea: Título | Centro | Año",h3:"Primera línea: Puesto | Empresa | Período. Las siguientes son viñetas. Línea en blanco entre empleos.",h4:"Para guardar en PDF, usa Export → PDF en esta página.",links:"Enlaces",certs:"Certificaciones",proj:"Proyectos",hs:"2–3 frases: quién eres, años de experiencia y tu mayor logro.",hl:"Uno por línea, p. ej. linkedin.com/in/tunombre",hc:"Uno por línea: Certificado | Emisor | Año",hp:"Nombre del proyecto | Año, luego líneas con lo que hiciste y el resultado. Línea en blanco entre proyectos."},
+fr:{n:"Français",rtl:0,name:"Nom complet",job:"Poste",email:"E-mail",phone:"Téléphone",addr:"Adresse",sum:"Profil",skills:"Compétences",langs:"Langues",edu:"Formation",exp:"Expérience",contact:"Contact",photo:"Ajouter une photo",ui:"Langue",nophoto:"Photo",h1:"Une compétence par ligne",h2:"Une par ligne : Diplôme | École | Année",h3:"Première ligne : Poste | Entreprise | Période. Les lignes suivantes sont des puces. Ligne vide entre deux emplois.",h4:"Pour enregistrer en PDF, utilisez Export → PDF sur cette page.",links:"Liens",certs:"Certifications",proj:"Projets",hs:"2–3 phrases : qui vous êtes, années d’expérience et votre meilleur résultat.",hl:"Un par ligne, p. ex. linkedin.com/in/votrenom",hc:"Un par ligne : Certificat | Organisme | Année",hp:"Nom du projet | Année, puis des lignes sur ce que vous avez fait et le résultat. Ligne vide entre projets."},
+de:{n:"Deutsch",rtl:0,name:"Vollständiger Name",job:"Berufsbezeichnung",email:"E-Mail",phone:"Telefon",addr:"Adresse",sum:"Profil",skills:"Fähigkeiten",langs:"Sprachen",edu:"Ausbildung",exp:"Berufserfahrung",contact:"Kontakt",photo:"Foto hinzufügen",ui:"Sprache",nophoto:"Foto",h1:"Eine Fähigkeit pro Zeile",h2:"Eine pro Zeile: Abschluss | Schule | Jahr",h3:"Erste Zeile: Position | Firma | Zeitraum. Weitere Zeilen sind Stichpunkte. Leerzeile zwischen Stellen.",h4:"Zum Speichern als PDF nutzen Sie Export → PDF auf dieser Seite.",links:"Links",certs:"Zertifikate",proj:"Projekte",hs:"2–3 Sätze: wer Sie sind, Jahre an Erfahrung und Ihr größter Erfolg.",hl:"Einer pro Zeile, z. B. linkedin.com/in/ihrname",hc:"Eines pro Zeile: Zertifikat | Aussteller | Jahr",hp:"Projektname | Jahr, danach Zeilen zu Ihrer Aufgabe und dem Ergebnis. Leerzeile zwischen Projekten."},
+ar:{n:"العربية",rtl:1,name:"الاسم الكامل",job:"المسمى الوظيفي",email:"البريد الإلكتروني",phone:"الهاتف",addr:"العنوان",sum:"الملف الشخصي",skills:"المهارات",langs:"اللغات",edu:"التعليم",exp:"الخبرة",contact:"معلومات الاتصال",photo:"إضافة صورة",ui:"اللغة",nophoto:"صورة",h1:"مهارة واحدة في كل سطر",h2:"واحد في كل سطر: الشهادة | الجهة | السنة",h3:"السطر الأول: المسمى | الشركة | الفترة. باقي الأسطر نقاط. سطر فارغ بين الوظائف.",h4:"للحفظ كملف PDF استخدم Export → PDF في هذه الصفحة.",links:"الروابط",certs:"الشهادات",proj:"المشاريع",hs:"٢–٣ جمل: من أنت، سنوات الخبرة، وأكبر إنجاز لك.",hl:"رابط في كل سطر، مثل linkedin.com/in/yourname",hc:"واحدة في كل سطر: الشهادة | الجهة | السنة",hp:"اسم المشروع | السنة، ثم أسطر عمّا فعلته والنتيجة. سطر فارغ بين المشاريع."}
+};
+var $=function(i){return document.getElementById(i)},photoURL="",sigURL="";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lines(s){return s.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+var sel=$("lang");
+["en","bn","hi","zh","ms"].forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=T[k].n;sel.appendChild(o)});
+function renderCore(){
+var L=T[sel.value];
+document.documentElement.lang=sel.value;
+["name","job","email","phone","addr","sum","skills","langs","edu","exp","proj","certs","links","soft","addx","dp","dob","nid"].forEach(function(k){$("l_"+k).textContent=L[k]});
+$("l_lang").textContent=L.ui;$("l_photo").textContent=L.photo;
+$("hs").textContent=L.hs;$("name").placeholder=L.eg+" Rahim Ahmed";$("job").placeholder=L.eg+" Operations Manager";$("email").placeholder=L.eg+" name@example.com";$("phone").placeholder=L.eg+" 1700 000000";[["a_house","house"],["a_street","street"],["a_city","city"],["a_prov","prov"],["a_post","post"],["a_country","country"]].forEach(function(x){$(x[0]).placeholder=L[x[1]]+" ("+L.eg+" "+AEX[x[1]]+")"});$("l_sigimg").textContent=L.sigimg;Object.keys(EX).forEach(function(k){$(k).placeholder=L.eg+" "+EX[k]});$("hsw").textContent=L.hsw;$("hax").textContent=L.hax;$("hp").textContent=L.hp;$("hc").textContent=L.hc;$("hl").textContent=L.hl;$("h1").textContent=L.h1;$("h2").textContent=L.h2;$("h3").textContent=L.h3;$("h4").textContent=L.h4;var loc=window.top===window.self;$("h4").style.display=loc?"none":"";$("pdfbtn").style.display=loc?"block":"none";$("pdfh").style.display=loc?"":"none";$("pdfbtn").textContent=L.pdf;$("pdfh").textContent=L.pdfh;
+var p=$("paper");p.dir=L.rtl?"rtl":"ltr";
+var ph=photoURL?'<img class="ph" alt="" src="'+photoURL+'">':'<div class="ph">'+esc(L.nophoto)+'</div>';
+var side='<section><h3>'+esc(L.contact)+'</h3>'+[$("email").value,($("phone").value.trim()?$("cc").value+" "+$("phone").value:"")].concat(addrLines()).concat($("dob").value.trim()?[L.dob+": "+$("dob").value.trim()]:[]).concat($("nid").value.trim()?[L.nid+": "+$("nid").value.trim()]:[]).concat(lines($("links").value)).filter(Boolean).map(function(x){return'<div class="row">'+esc(x)+'</div>'}).join("")+'</section>';
+var sk=lines($("skills").value);if(sk.length)side+='<section><h3>'+esc(L.skills)+'</h3><ul>'+sk.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></section>';
+var sw=lines($("soft").value);if(sw.length)side+='<section><h3>'+esc(L.soft)+'</h3>'+sw.map(function(x){var q=x.split("|").map(function(y){return y.trim()}),n=parseInt(q[1],10);return'<div class="sw">'+esc(q[0])+(n>=0&&n<=100?'<i><u style="width:'+n+'%"></u></i>':(q[1]?'<small>'+esc(q[1])+'</small>':''))+'</div>'}).join("")+'</section>';
+var lg=lines($("langs").value);if(lg.length)side+='<section><h3>'+esc(L.langs)+'</h3><ul>'+lg.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></section>';
+var main="";
+if($("sum").value.trim())main+='<section><h3>'+esc(L.sum)+'</h3><div>'+esc($("sum").value)+'</div></section>';
+var ex=$("exp").value.split(/\n\s*\n/).map(lines).filter(function(a){return a.length});
+if(ex.length)main+='<section><h3>'+esc(L.exp)+'</h3>'+ex.map(function(a){var q=a[0].split("|").map(function(x){return x.trim()});return'<div class="it"><b>'+esc(q[0])+'</b>'+(q.length>1?'<small>'+esc(q.slice(1).join(" · "))+'</small>':'')+(a.length>1?'<ul>'+a.slice(1).map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+'</div>'}).join("")+'</section>';
+var m1=main;main="";var s2="";
+function blk(a){var q=a[0].split("|").map(function(x){return x.trim()});return'<div class="it"><b>'+esc(q[0])+'</b>'+(q.length>1?'<small>'+esc(q.slice(1).join(" \u00b7 "))+'</small>':'')+(a.length>1?'<ul>'+a.slice(1).map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+'</div>'}
+var ax=$("addx").value.split(/\n\s*\n/).map(lines).filter(function(a){return a.length});
+if(ax.length)main+='<section><h3>'+esc(L.addx)+'</h3>'+ax.map(blk).join("")+'</section>';
+var pr=$("proj").value.split(/\n\s*\n/).map(lines).filter(function(a){return a.length});
+if(pr.length)main+='<section><h3>'+esc(L.proj)+'</h3>'+pr.map(function(a){var q=a[0].split("|").map(function(x){return x.trim()});return'<div class="it"><b>'+esc(q[0])+'</b>'+(q.length>1?'<small>'+esc(q.slice(1).join(" · "))+'</small>':'')+(a.length>1?'<ul>'+a.slice(1).map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':'')+'</div>'}).join("")+'</section>';
+var ed=lines($("edu").value);
+if(ed.length)s2+='<section><h3>'+esc(L.edu)+'</h3>'+ed.map(function(x){var q=x.split("|").map(function(y){return y.trim()});return'<div class="it"><b>'+esc(q[0])+'</b>'+(q.length>1?'<small>'+esc(q.slice(1).join(" · "))+'</small>':'')+'</div>'}).join("")+'</section>';
+var ce=lines($("certs").value);
+if(ce.length)s2+='<section><h3>'+esc(L.certs)+'</h3>'+ce.map(function(x){var q=x.split("|").map(function(y){return y.trim()});return'<div class="it"><b>'+esc(q[0])+'</b>'+(q.length>1?'<small>'+esc(q.slice(1).join(" · "))+'</small>':'')+'</div>'}).join("")+'</section>';
+var sg='<div class="sg"><div><div class="sb">'+esc($("dp").value)+'</div><small>'+esc(L.dp)+'</small></div><div><div class="sb">'+(sigURL?'<img alt="" src="'+sigURL+'">':'')+'</div><small>'+esc(L.sig)+' \u2013 '+esc($("name").value)+'</small></div></div>';
+p.innerHTML='<div class="paper"><div class="hd"><div class="t" dir="'+(L.rtl?"rtl":"ltr")+'"><h2>'+esc($("name").value)+'</h2><p>'+esc($("job").value)+'</p></div>'+ph+'</div><div class="bd"><div>'+side+'</div><div>'+m1+'</div></div><div class="pn">1 / 2</div></div><div class="paper"><div class="hd sm"><div class="t" dir="'+(L.rtl?"rtl":"ltr")+'"><h2>'+esc($("name").value)+'</h2><p>'+esc($("job").value)+'</p></div></div><div class="bd"><div>'+s2+'</div><div class="mc"><div>'+main+'</div>'+sg+'</div></div><div class="pn">2 / 2</div></div>';
+}
+$("photo").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){photoURL=r.result;render()};r.readAsDataURL(f)});
+document.querySelectorAll("input[type=text],textarea,select").forEach(function(el){el.addEventListener("input",render)});
+$("sigimg").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){sigURL=r.result;render()};r.readAsDataURL(f)});
+function addrLines(){var v=function(i){return $(i).value.trim()};return[[v("a_house"),v("a_street")].filter(Boolean).join(", "),([v("a_city"),v("a_prov")].filter(Boolean).join(", ")+" "+v("a_post")).trim(),v("a_country")]}
+
+$("pdfbtn").addEventListener("click",function(){window.print()});
+var AEX={house:"12/B",street:"Dhanmondi Road 5",city:"Dhaka",prov:"Dhaka Division",post:"1205",country:"Bangladesh"},EX={sum:"Results-driven manager with 8 years of experience in logistics and team leadership.",skills:"Project management\nBudgeting\nTeam leadership",soft:"Microsoft Excel | 90\nSAP | 75",langs:"Bengali \u2013 native\nEnglish \u2013 fluent",edu:"MBA | University of Dhaka | 2015",exp:"Operations Manager | ABC Logistics | 2019 \u2013 Now\nLed a team of 25 people\n\nSupervisor | XYZ Trading | 2015 \u2013 2019\nManaged daily warehouse operations",addx:"Intern | Dhaka Freight Ltd | 2011\nTracked shipments weekly",proj:"Warehouse Digitization | 2022\nReduced picking errors by 30%",certs:"PMP | PMI | 2020",links:"linkedin.com/in/rahim-ahmed",dp:"Dhaka, 11 December 2026",dob:"15 March 1990",nid:"1234 5678 9012"};
+var DEF={};document.querySelectorAll("input[type=text],textarea").forEach(function(el){DEF[el.id]=el.value;el.value=""});
+function render(){var e=[];Object.keys(DEF).forEach(function(k){var el=$(k);if(!el.value.trim()){el.value=DEF[k];e.push(el)}});renderCore();e.forEach(function(el){el.value=""})}
+var CC={en:"+44",bn:"+880",hi:"+91",zh:"+86",ms:"+60"};sel.addEventListener("change",function(){$("cc").value=CC[sel.value];render()});
+render();
+</script>
+</body>
+</html>
